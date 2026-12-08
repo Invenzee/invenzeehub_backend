@@ -4,6 +4,7 @@ const http = require('http');
 const { Server } = require('socket.io');
 const connectDB = require('./src/config/db');
 const createApp = require('./src/app');
+const ensureDefaultAdmin = require('./src/services/ensureDefaultAdmin');
 const { init: initSocket } = require('./src/socket');
 const { parseCorsOrigins } = require('./src/utils/corsOrigins');
 
@@ -25,6 +26,7 @@ initSocket(io);
 
 async function start() {
   await connectDB();
+  await ensureDefaultAdmin();
 
   // Bind 0.0.0.0 so Dokploy/Traefik can reach the container over IPv4
   server.listen(PORT, '0.0.0.0', () => {
